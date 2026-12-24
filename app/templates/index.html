@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>CivilSync Support</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+  <script src="{{ url_for('static', path='/app.js') }}" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="CivilSync Support home">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>
+          <strong>CivilSync</strong>
+          <small>Customer support</small>
+        </span>
+      </a>
+      <div class="service-status"><span class="status-dot"></span>Support assistant online</div>
+    </header>
+
+    <main class="workspace">
+      <section class="chat-panel" aria-labelledby="chat-title">
+        <header class="panel-heading">
+          <div>
+            <p class="eyebrow">CUSTOMER CARE</p>
+            <h1 id="chat-title">How can we help?</h1>
+            <p class="subheading">Ask about an order, delivery, return, or refund.</p>
+          </div>
+          <button class="button button-secondary new-case" id="new" type="button">New case</button>
+        </header>
+
+        <div class="conversation" id="chat" role="log" aria-live="polite" aria-label="Conversation">
+          <div class="bubble ai">Hello! I can help with an order or answer questions about our policies. What can I do for you?</div>
+        </div>
+
+        <section class="approval hidden" id="approval" aria-live="polite" aria-label="Refund approval">
+          <div>
+            <strong>Review required</strong>
+            <p id="approvalText"></p>
+          </div>
+          <div class="approval-actions">
+            <button class="button button-secondary" id="no" type="button">Reject</button>
+            <button class="button button-primary" id="yes" type="button">Approve</button>
+          </div>
+        </section>
+
+        <form class="composer" id="form">
+          <label class="sr-only" for="question">Your message</label>
+          <input id="question" name="question" type="text" maxlength="2000" autocomplete="off"
+                 placeholder="For example: Where is order ORD-1003?" required>
+          <button class="button button-primary send-button" type="submit">Send</button>
+        </form>
+        <p class="privacy-note">Please don’t include passwords or payment-card details.</p>
+      </section>
+
+      <aside class="activity-panel" aria-labelledby="activity-title">
+        <div class="activity-heading">
+          <p class="eyebrow">LIVE UPDATES</p>
+          <h2 id="activity-title">Case activity</h2>
+        </div>
+        <div class="events-list" id="events" aria-live="polite">
+          Agent events will appear here.
+        </div>
+        <div class="help-card">
+          <span class="help-icon" aria-hidden="true">?</span>
+          <div>
+            <strong>Need a hand?</strong>
+            <p>Include your order number so we can look up the right details.</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+    <footer class="footer">CivilSync Support</footer>
+  </div>
+</body>
+</html>
