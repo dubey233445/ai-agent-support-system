@@ -125,6 +125,42 @@ python test.py
 
 This sends a test prompt to the configured OpenRouter chat model.
 
+## Automated tests and retrieval evaluation
+
+Install the project dependencies, including pytest, then run the isolated API and retrieval-metric tests:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m pytest -q
+```
+
+The API tests use FastAPI `TestClient` and replace database, workflow, and cloud-facing calls with fakes; they do not require live credentials or modify external services.
+
+The labeled policy-question set is in `tests/data/policy_questions.json`. To evaluate the currently configured Pinecone index using its stored policy vectors and the configured embedding model, run:
+
+```powershell
+python -m scripts.evaluate_retrieval
+```
+
+The evaluator reports macro-averaged Recall@4 and mean reciprocal rank (MRR), plus per-question rankings. It makes embedding and Pinecone query requests, so it requires valid OpenRouter and Pinecone credentials and seeded policy vectors.
+
+### Measured baseline (2026-12-25)
+
+| Check | Result | Measurement notes |
+|---|---:|---|
+| API route coverage | 10 of 10 routes | TestClient tests exercise the UI route and all 9 `/api` routes. External services and database calls are mocked; this is not a live end-to-end test. |
+| Automated tests | 18 passed | `python -m pytest -q`; includes API behavior and retrieval-metric tests. |
+| `/` latency | 2.2 ms median | 10 local HTTP requests measured after one warm-up. |
+| `/api/health` latency | 2.4 ms median | 10 local HTTP requests measured after one warm-up. |
+| `/api/orders` latency | 2,279 ms median | 10 local HTTP requests measured after one warm-up. |
+| `/api/knowledge` latency | 2,263 ms median | 10 local HTTP requests measured after one warm-up. |
+| Policy retrieval Recall@4 | 0.9688 (96.88%) | Live Pinecone/OpenRouter evaluation over 16 labeled questions. |
+| Policy retrieval MRR | 1.0000 | Live Pinecone/OpenRouter evaluation; each query's first relevant document ranked first. |
+
+A separate `cProfile` run of the route handlers measured `/api/orders` at 2,356 ms median and `/api/knowledge` at 2,288 ms median over 5 calls. In both profiles, PostgreSQL connection setup took about 1,550 ms and query execution about 490–520 ms. This indicates database connection/network overhead dominates these endpoints. Results are a local baseline, not a production performance guarantee; latency varies with database location, network, and service load.
+
+The retrieval evaluation missed one of two labeled documents for the question "What should I do if my package is lost in transit?": it retrieved the shipping policy but not the refund policy. The 16-question dataset is a small initial benchmark; add representative questions and reviewed relevant-document labels before treating these scores as a general quality measure.
+
 ## API routes
 
 | Method | Route | Purpose |

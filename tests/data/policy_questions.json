@@ -1,0 +1,66 @@
+[
+  {
+    "question": "Can I request a refund if my order is delayed?",
+    "relevant_doc_ids": ["refund_policy", "shipping"]
+  },
+  {
+    "question": "Can a refund be approved automatically for an order that never arrived?",
+    "relevant_doc_ids": ["refund_policy"]
+  },
+  {
+    "question": "Can an order that was already refunded be refunded again?",
+    "relevant_doc_ids": ["refund_policy"]
+  },
+  {
+    "question": "How long do I have to return an unused delivered product?",
+    "relevant_doc_ids": ["return_window"]
+  },
+  {
+    "question": "What is the deadline to report a damaged or incorrect delivery?",
+    "relevant_doc_ids": ["return_window", "damaged"]
+  },
+  {
+    "question": "Can I return a used product?",
+    "relevant_doc_ids": ["return_window"]
+  },
+  {
+    "question": "Does an approved refund send real money back to the customer?",
+    "relevant_doc_ids": ["refund_timing"]
+  },
+  {
+    "question": "What happens after a reviewer approves my refund?",
+    "relevant_doc_ids": ["refund_timing", "refund_policy"]
+  },
+  {
+    "question": "Can I cancel my order after it has shipped?",
+    "relevant_doc_ids": ["cancellation"]
+  },
+  {
+    "question": "Can I cancel an order that is still processing?",
+    "relevant_doc_ids": ["cancellation"]
+  },
+  {
+    "question": "Are standard shipping charges refunded for a delayed package?",
+    "relevant_doc_ids": ["shipping_cost", "shipping"]
+  },
+  {
+    "question": "Are express delivery fees refundable?",
+    "relevant_doc_ids": ["shipping_cost"]
+  },
+  {
+    "question": "What evidence should I provide for a damaged or defective item?",
+    "relevant_doc_ids": ["damaged"]
+  },
+  {
+    "question": "Can support disclose another customer's private information?",
+    "relevant_doc_ids": ["privacy"]
+  },
+  {
+    "question": "What should I do if my package is lost in transit?",
+    "relevant_doc_ids": ["shipping", "refund_policy"]
+  },
+  {
+    "question": "Are the customer order records in this demo real personal data?",
+    "relevant_doc_ids": ["privacy"]
+  }
+]
